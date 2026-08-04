@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquecimento Solar Inteligente - Projeto Integrador CEP</title>
+    <style>
+        /* --- DESIGN E ACESSIBILIDADE (CSS) --- */
+        :root {
+            --primary: #005f73; /* Azul piscina escuro - bom contraste */
+            --secondary: #ee9b00; /* Laranja solar */
+            --bg: #fdfdfd;
+            --text: #1a1a1a;
+            --card-bg: #ffffff;
+            --focus-ring: 3px solid #ee9b00;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 18px; /* Fonte legível */
+        }
+
+        /* Acessibilidade: Foco visível para navegação por teclado */
+        *:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        nav {
+            background: #004e5f;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover { background-color: rgba(255,255,255,0.2); }
+
+        main { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
+
+        section { margin-bottom: 4rem; scroll-margin-top: 100px; }
+
+        h2 { 
+            color: var(--primary); 
+            border-bottom: 3px solid var(--secondary); 
+            padding-bottom: 0.5rem; 
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* SIMULADOR INTERATIVO (Robótica Visual) */
+        .simulator-box {
+            background: #e0f7fa;
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .controls { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin: 2rem 0; }
+        
+        .control-group { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+        
+        input[type="range"] { width: 200px; accent-color: var(--secondary); }
+
+        .status-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .pump-on { background-color: #4caf50; color: white; }
+        .pump-off { background-color: #d32f2f; color: white; }
+
+        /* Analogias Visuais */
+        .analogy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsividade Mobile */
+        @media (max-width: 600px) {
+            nav ul { flex-direction: column; align-items: center; gap: 0.5rem; }
+            h2 { font-size: 1.5rem; }
+            .controls { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Aquecimento Solar Inteligente</h1>
+    <p>Projeto Integrador: Programação, Robótica e Tecnociência</p>
+</header>
+
+<nav aria-label="Menu Principal">
+    <ul>
+        <li><a href="#optica">Óptica Aplicada</a></li>
+        <li><a href="#robotica">Automação & Robótica</a></li>
+        <li><a href="#simulador">Simulador Interativo</a></li>
+        <li><a href="#impacto">Impacto Social</a></li>
+    </ul>
+</nav>
+
+<main>
+    <!-- SEÇÃO 1: ÓPTICA -->
+    <section id="optica">
+        <h2>Tecnociência: Óptica no Aquecimento</h2>
+        <div class="card">
+            <p>Nosso sistema utiliza princípios da óptica para maximizar a absorção de energia solar e minimizar perdas térmicas.</p>
+            
+            <div class="analogy-grid" style="margin-top: 2rem;">
+                <article>
+                    <h3>🎨 Disco de Newton e Absorção</h3>
+                    <p>Assim como o Disco de Newton demonstra que a luz branca é composta por todas as cores, nossas placas coletoras são pintadas de <strong>preto fosco</strong>. Isso garante que todos os comprimentos de onda do espectro solar sejam absorvidos e convertidos em calor, em vez de serem refletidos como um espelho faria.</p>
+                </article>
+                
+                <article>
+                    <h3>📷 Câmara Escura e Isolamento</h3>
+                    <p>A câmara escura só forma imagens porque impede a entrada de luz externa. Da mesma forma, nosso reservatório térmico funciona como uma "câmara escura térmica": ele é totalmente isolado para impedir que o calor (radiação infravermelha) escape para o ambiente externo, mantendo a água aquecida mesmo à noite.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 2: ROBÓTICA -->
+    <section id="robotica">
+        <h2>Robótica: Automação do Sistema</h2>
+        <div class="card">
+            <p>O aquecimento não é passivo. Utilizamos sensores e atuadores controlados por microcontrolador para garantir eficiência energética.</p>
+            <ul style="margin-left: 2rem; margin-top: 1rem;">
+                <li><strong>Sensor DS18B20:</strong> Mede a temperatura da piscina e do coletor em tempo real.</li>
+                <li><strong>Sensor LDR:</strong> Detecta se há luminosidade solar suficiente para justificar o bombeamento.</li>
+                <li><strong>Bomba d'água (Atuador):</strong> Só liga quando o coletor está mais quente que a piscina E há sol.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 3: SIMULADOR (INTERATIVIDADE JS) -->
+    <section id="simulador">
+        <h2>Simulador Interativo</h2>
+        <p style="margin-bottom: 1rem;">Teste a lógica de automação: ajuste as condições e veja como o sistema reage.</p>
+        
+        <div class="simulator-box" role="application" aria-label="Simulador de controle da bomba d'água">
+            <div class="controls">
+                <div class="control-group">
+                    <label for="temp-pool">Temp. Piscina: <span id="val-pool">24</span>°C</label>
+                    <input type="range" id="temp-pool" min="15" max="35" value="24">
+                </div>
+                <div class="control-group">
+                    <label for="temp-collector">Temp. Coletor: <span id="val-collector">45</span>°C</label>
+                    <input type="range" id="temp-collector" min="15" max="70" value="45">
+                </div>
+                <div class="control-group">
+                    <label for="sunlight">Luminosidade Solar:</label>
+                    <input type="checkbox" id="sunlight" checked style="width: 30px; height: 30px; cursor: pointer;">
+                </div>
+            </div>
+
+            <div id="pump-status" class="status-display pump-on" aria-live="polite">
+                BOMBA: LIGADA ✅
+            </div>
+            <p id="pump-reason" style="margin-top: 1rem; font-style: italic;">Coletor mais quente que a piscina e há sol disponível.</p>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 4: IMPACTO -->
+    <section id="impacto">
+        <h2>Inovação e Impacto Social</h2>
+        <div class="card">
+            <p>Este projeto vai além da técnica. Ele promove:</p>
+            <ul style="margin-left: 2rem; margin-top: 1rem;">
+                <li><strong>Sustentabilidade:</strong> Redução de até 80% no consumo de gás/eletricidade para aquecimento.</li>
+                <li><strong>Inclusão Digital:</strong> Este site foi desenvolvido seguindo diretrizes WCAG de acessibilidade, garantindo que pessoas com deficiência visual ou motora possam navegar e aprender sobre o projeto.</li>
+                <li><strong>Educação:</strong> Serve como laboratório vivo para alunos do CEP aprenderem física e programação na prática.</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>Projeto Integrador 2026 | CEP - Programação, Robótica e Tecnociência</p>
+    <p>Desenvolvido com foco em Acessibilidade e Sustentabilidade</p>
+</footer>
+
+<script>
+    // --- LÓGICA DE ROBÓTICA EM JAVASCRIPT ---
+    const poolInput = document.getElementById('temp-pool');
+    const collectorInput = document.getElementById('temp-collector');
+    const sunCheckbox = document.getElementById('sunlight');
+    
+    const valPool = document.getElementById('val-pool');
+    const valCollector = document.getElementById('val-collector');
+    const statusDisplay = document.getElementById('pump-status');
+    const reasonText = document.getElementById('pump-reason');
+
+    function updateSimulator() {
+        const tempPool = parseInt(poolInput.value);
+        const tempCollector = parseInt(collectorInput.value);
+        const hasSun = sunCheckbox.checked;
+
+        // Atualiza valores visuais
+        valPool.textContent = tempPool;
+        valCollector.textContent = tempCollector;
+
+        // Lógica de Automação (ΔT mínimo de 3°C)
+        const deltaT = tempCollector - tempPool;
+        const shouldPumpRun = hasSun && (deltaT >= 3);
+
+        if (shouldPumpRun) {
+            statusDisplay.textContent = "BOMBA: LIGADA ✅";
+            statusDisplay.className = "status-display pump-on";
+            reasonText.textContent = `Coletor (${tempCollector}°C) está ${deltaT}°C mais quente que a piscina (${tempPool}°C) e há sol.`;
+        } else {
+            statusDisplay.textContent = "BOMBA: DESLIGADA ❌";
+            statusDisplay.className = "status-display pump-off";
+            
+            if (!hasSun) {
+                reasonText.textContent = "Sem luminosidade solar suficiente. Bomba desligada para economizar energia.";
+            } else {
+                reasonText.textContent = `Diferença de temperatura (${deltaT}°C) insuficiente. Mínimo necessário: 3°C.`;
+            }
+        }
+    }
+
+    // Event Listeners para interatividade
+    poolInput.addEventListener('input', updateSimulator);
+    collectorInput.addEventListener('input', updateSimulator);
+    sunCheckbox.addEventListener('change', updateSimulator);
+
+    // Inicializa
+    updateSimulator();
+</script>
+
+</body>
+</html>
